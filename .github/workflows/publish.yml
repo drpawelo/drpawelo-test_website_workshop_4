@@ -21,9 +21,6 @@ jobs:
         with:
           r-version: '4.4.0'
           
-      - name: Set up Renv
-        uses: r-lib/actions/setup-renv@v2
-        
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
 
@@ -33,7 +30,9 @@ jobs:
           packages: |
             any::rmarkdown
             any::pak
-
+          #   any::knitr
+          #   any::quarto
+            
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
